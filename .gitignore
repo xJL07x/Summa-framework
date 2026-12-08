@@ -22,3 +22,11 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Python
+ai-runtime/venv/
+ai-runtime/__pycache__/
+ai-runtime/adapters/__pycache__/
+*.py[cod]
+
+# Environment
+.env

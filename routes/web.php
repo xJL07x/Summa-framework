@@ -6,7 +6,7 @@ use App\Http\Controllers\AiModelController;
 use App\Http\Controllers\NodeController;
 use App\Http\Controllers\WorkflowBuilderController;
 use App\Http\Controllers\PlannerController;
-
+use App\Http\Controllers\GenerationController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -36,3 +36,16 @@ Route::post('/workflows/{workflow}/builder/connections', [WorkflowBuilderControl
 
 Route::delete('/workflows/{workflow}/builder/connections/{connection}', [WorkflowBuilderController::class, 'disconnectNodes'])
     ->name('workflows.builder.connections.remove');
+
+
+Route::get('/generate', [GenerationController::class, 'create'])
+    ->name('generate.create');
+
+Route::post('/generate', [GenerationController::class, 'store'])
+    ->name('generate.store');
+
+Route::get('/generations', [GenerationController::class, 'index'])
+    ->name('generations.index');
+
+Route::get('/generations/{generation}', [GenerationController::class, 'show'])
+    ->name('generations.show');
